@@ -13,6 +13,7 @@ export const zhNavbar = defineNavbarConfig([
   { text: '博客', link: '/blog/' },
   { text: '标签', link: '/blog/tags/' },
   { text: '归档', link: '/blog/archives/' },
+  { text: '历史', link: '/history/' },
   {
     text: '笔记',
     items: zhNotes.notes.map(note => ({
