@@ -1,3 +1,8 @@
+---
+title: 10_UDP和TCP和丢包
+createTime: 2026/04/13 14:26:00
+permalink: /notes/Internet/am4798nf/
+---
 # TCP 三次握手、四次挥手与 ss -ant 状态详解
 
 ## 一、三次握手（建立连接）

@@ -1,3 +1,8 @@
+---
+title: 18_prometheus
+createTime: 2026/08/11 11:39:59
+permalink: /notes/实操/qw69adzn/
+---
 ## 概述
 
 ![alt text](../实操/public/Prometheus架构图.png)

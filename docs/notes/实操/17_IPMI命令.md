@@ -1,3 +1,8 @@
+---
+title: 17_IPMI命令
+createTime: 2026/06/12 17:33:08
+permalink: /notes/实操/p5irsh1t/
+---
 # IPMI 命令速查
 
 ## 🛠️ 一、IPMI 远程管理配置

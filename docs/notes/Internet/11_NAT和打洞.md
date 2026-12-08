@@ -1,3 +1,8 @@
+---
+title: 11_NAT和打洞
+createTime: 2026/07/13 14:52:49
+permalink: /notes/Internet/18iwroed/
+---
 ## NAT (Network Address Translation)
 
 首先，对于任何一个常见的网络数据，从网络流量角度来看，可以将其分为五部分：源IP、源端口、协议、目的IP、目的端口；这就是常说的*五元组*，IP通信能正常运行的关键就是这五元组。

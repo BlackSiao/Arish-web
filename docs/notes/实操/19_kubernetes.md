@@ -1,3 +1,8 @@
+---
+title: 19_kubernetes
+createTime: 2026/08/11 11:40:17
+permalink: /notes/实操/l485h818/
+---
 
 Kubernetes 就是 k8s, 说是 因为它采用了软件工程中一种常见的首尾字母缩写（Numeronym）规则。
 具体规则非常简单：
