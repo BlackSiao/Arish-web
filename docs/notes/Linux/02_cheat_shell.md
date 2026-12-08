@@ -170,8 +170,7 @@ cat /usr/local/appdata/normal/config/busylibs/hardware.yml
 #### RAID & 硬盘
 ```bash
 lspci | grep -i raid
-lsblk
-mdadm -D /dev/md127
+lspci -nn | grep -i -E "Non-Volatile|NVMe" # lspci可以查看挂载在总线上的全部PCI|PCIe设备
 ```
 
 ### 7.4 数据库相关（PostgreSQL）

@@ -12,7 +12,7 @@ NAPT是一种IP地址复用技术，由于大多数网络流量都基于TCP和UD
     PC2: 内网IP2-port2-tcp-Server-80
 ```
 
-但是内网地址是无法在公网路由，NAT设备(一般是路由器)需要将内网IP转换为公网IP，并配合修改端口号以达成复用公网IP目的：
+但是内网地址是无法在公网中路由，NAT设备(一般是路由器)需要将内网IP转换为公网IP，并配合修改端口号以达成复用公网IP目的：
 
 NAT设备内部维护了一张 NAT映射表 (记录了内网IP:端口 和 出网IP:端口)的映射关系，从而进行数据表的修改。
 
@@ -41,7 +41,6 @@ NAT技术目前有四种分类：FullCone、Restricted、Port-Restricted、Symme
 - NAT2: 受限锥形 / IP受限锥形 (Address Restricted Cone NAT): 内网IP1:port1 经过NAT 转发位 公网IP:portA 后， NAT 设备就会记住这个映射关系，但是 NAT 设备只会转发 已经有建立过连接的服务器。
 
 比如说，内网设备访问了google,完成了一次交互，此时NAT设备会把google的IP地址标记为安全的IP，之后google主动推数据(天气信息)这些，NAT设备会把对应的数据包放行。但是如果有事先未建立建立的IP地址，往NAT的对应端口发数据，NAT设备会直接丢弃该数据包。
-
 
 - NAT 3：端口受限锥形(Port Restricted Cone NAT): 内网IP1:port1 经过NAT 转发位 公网IP:portA 后， NAT 设备就会记住这个映射关系，但是现在NAT设备不仅要维护 受信IP表，还要在表里面添加上端口。 比如内网设备刚刚访问的是google的80端口，此时google换成90端口回消息，NAT设备也会直接丢弃90端口发来的数据包。
 
@@ -114,8 +113,8 @@ NAT 4 之所以被企业内网奉为圭臬，就是因为它把安全做到了�
 轰隆一声，两边的洞彻底贯通！
 从此以后，张三和李四之间就可以直接疯狂对发数据（P2P），那个公网的中间人已经没用了，可以退场喝茶了。
 
-
---- 玩一下Stun服务器是啥样的
+## Stun服务器的伪代码
+``` 玩一下Stun服务器是啥样的
 测试 NAT 映射行为 (-m) 和过滤行为 (-f)
 debian:~#: turnutils_natdiscovery -m -f -p 19302 stun.l.google.com
 
@@ -129,5 +128,4 @@ debian:~#: turnutils_natdiscovery -m -f -p 19302 stun.l.google.com
 0: : IPv4. Local addr: : 0.0.0.0:37195
 debian:~#:  hostname -I
 14.238.110.186 172.17.0.1 245.10.10.10
-
------
+```

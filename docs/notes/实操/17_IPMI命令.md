@@ -63,7 +63,17 @@ racadm set BIOS.MiscSettings.ErrPrompt Disabled
 racadm jobqueue create BIOS.Setup.1-1
 ```
 
-## 🔌 四、SOL 远程串口（Serial Over LAN）
+## ⚠️ 四、使用root权限修改BIOS的账号密码
+
+
+```
+ipmitool user list 1  # 输出现在全部的账户和对应权限
+ipmitool user set password [admin]    # 修改admin的密码
+ipmitool -I lanplus -H 10.103.0.122 -U ADMIN -P '你的新密码' mc info  # 测试新的密码
+
+```
+
+## 🔌 五、SOL 远程串口（Serial Over LAN）
 对于无法使用 KVM 的机器，如果IPMI的网络是打通的，可以使用 SOL 进行远程操作。
 
 ### SOL 是什么

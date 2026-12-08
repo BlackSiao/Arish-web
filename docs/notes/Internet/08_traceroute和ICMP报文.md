@@ -4,9 +4,6 @@ createTime: 2026/03/14 14:43:54
 permalink: /notes/Internet/2sj6tv38/
 ---
 
-
-
-
 # ICMP 报文原理总结
 
 ## ICMP 报文格式

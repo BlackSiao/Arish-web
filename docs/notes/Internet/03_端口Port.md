@@ -14,8 +14,8 @@ permalink: /notes/Internet/x1qd603i/
 ## 端口号是什么？
 
 端口号（Port Number）是网络端口的唯一编号，它是一个**16位无符号整数**，取值范围为**0 到 65535**（即2^16 - 1）。这个范围由**互联网号码分配机构（IANA，Internet Assigned Numbers Authority）**负责管理和分配，以避免端口冲突。
-
-- **为什么是16位？** 因为TCP/IP协议栈的标准设计中，端口字段占用16位空间，这决定了最大端口数为65536个（包括0）。
+![alt text](../Internet/Pictures/TCP帧.png)
+- **为什么是16位？** 因为TCP/IP协议栈的标准设计中，端口字段在整个TCP帧中占用16位空间，这决定了最大端口数为65536个（包括0）。
 - **端口0的特殊性：** 端口0通常保留，不推荐使用。它有时用于表示“任意端口”或动态分配。
 - **IANA的作用：** IANA维护官方端口列表，确保标准服务（如HTTP）使用固定端口，便于全球互操作。
 
@@ -78,7 +78,7 @@ udp6       0      0 ::1:323                 :::*
   - **Foreign Address**：远程地址（* 表示任意）。
   - **State**：连接状态（LISTEN 表示监听中）。
 
-**提示：** 最近，`netstat`可能被`ss`命令取代（`ss -tuln`），netstat已经停止维护了，
+**提示：** 在最新的debian12之后的操作系统中，`netstat`已经被`ss`命令取代（`ss -tuln`），netstat已经停止维护了，
 并且ss的读取速度更快,显示界面更全面。
 ```ss -tuln
 Netid    State      Recv-Q     Send-Q          Local Address:Port         Peer Address:Port    Process
@@ -86,7 +86,7 @@ udp      UNCONN     0          0               127.0.0.53%lo:53                0
 udp      UNCONN     0          0              10.255.255.254:53                0.0.0.0:*
 ```
 
-## iptables 对端口的选择性封禁
+## iptables 对53号端口的选择性封禁示例
 
 同一个端口可以同时接受TCP协议和UDP协议，在实际工作中，有时候会遇到使用iptables对端口进行选择性封禁和放通的情况，所以这里以DNS协议扩展说一下。
 

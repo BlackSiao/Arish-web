@@ -65,8 +65,14 @@ FRAG      0         0         0
 
 ### 3.2  查看Socket的 TCP 连接情况
 
-```显示全部Socket的连接情况
-ss -ant 
+```显示全部TCP_Socket的连接情况
+ss -ant	
+
+# 按 Send-Q（发送堆积）从大到小排序，查看前 15 条 TCP 连接及进程
+ss -ntp | awk 'NR>1 && $3>0'| sort -k3 -nr | head -n 15
+
+# 按 Recv-Q（接收堆积）从大到小排序，查看前 15 条 TCP 连接及进程
+ss -ntp | awk 'NR>1 && $2>0'| sort -k2 -nr | head -n 15
 
 (预期输出)
 State           Recv-Q       Send-Q              Local Address:Port                   Peer Address:Port        Process
