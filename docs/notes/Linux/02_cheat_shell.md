@@ -115,7 +115,7 @@ done
 - `dmidecode -t 1`                  # 查看系统的硬件信息
 - `uname -r`                          # 查看内核版本、OS 发行版、CPU 架构
 - `find /usr/bin -type f | xargs grep -l "hello word"`    # 使用 find 命令来内部含有 hello world 字段的全部文件
-- `scp -r root@IP地址:/对端文件地址/ /本机地址`
+- `scp -r root@IP地址:/对端文件地址/ /本机地址`             # 从对端服务器上拉文件
 - `df -lh` # 查看 文件系统的磁盘空间使用情况
 - `du -sh /文件系统目录/` # 查看对应目录下哪些文件占用空间最多
 - `mkdir -p /insight/packages /insight/versions` # 递归创建多个文件夹
